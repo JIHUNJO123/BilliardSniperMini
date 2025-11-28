@@ -1,0 +1,52 @@
+[gd_scene load_steps=5 format=3 uid="uid://bh1m2xfjk3y8p"]
+
+[ext_resource type="Script" path="res://Main.gd" id="1_w7k6p"]
+[ext_resource type="PackedScene" uid="uid://bqxn8yvr3hwrm" path="res://Player.tscn" id="2_4h3mk"]
+[ext_resource type="Script" path="res://EnemySpawner.gd" id="3_bn4kd"]
+[ext_resource type="PackedScene" uid="uid://cqw8y5m3n4k1p" path="res://BilliardTable.tscn" id="4_table"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_w7k6p")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.15, 0.4, 0.15, 1)
+
+[node name="BilliardTable" parent="." instance=ExtResource("4_table")]
+
+[node name="Player" parent="." instance=ExtResource("2_4h3mk")]
+position = Vector2(640, 360)
+
+[node name="EnemySpawner" type="Node2D" parent="."]
+script = ExtResource("3_bn4kd")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+enabled = true
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="HealthLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 200.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 20
+text = "Health: 100 / 100"
+
+[node name="LevelLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 50.0
+offset_right = 200.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 20
+text = "Level: 1"
+
+[node name="XPLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 80.0
+offset_right = 200.0
+offset_bottom = 110.0
+theme_override_font_sizes/font_size = 20
+text = "XP: 0 / 100"
