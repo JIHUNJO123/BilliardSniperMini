@@ -10,16 +10,26 @@ config_version=5
 
 [application]
 
-config/name="Roguelike Game"
-run/main_scene="res://Main.tscn"
+config/name="Billiard Sniper Mini"
+run/main_scene="res://StartScreen.tscn"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Localization="*res://Localization.gd"
+
 [display]
 
-window/size/viewport_width=1280
-window/size/viewport_height=720
-window/stretch/mode="viewport"
+window/size/viewport_width=1080
+window/size/viewport_height=1920
+window/size/mode=2
+window/stretch/mode="canvas_items"
+window/handheld/orientation=1
+
+[dotnet]
+
+project/assembly_name="Billiard Sniper Mini"
 
 [input]
 
@@ -57,3 +67,5 @@ attack={
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true

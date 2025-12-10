@@ -1,52 +1,83 @@
-[gd_scene load_steps=5 format=3 uid="uid://bh1m2xfjk3y8p"]
+[gd_scene load_steps=6 format=3 uid="uid://bh1m2xfjk3y8p"]
 
 [ext_resource type="Script" path="res://Main.gd" id="1_w7k6p"]
 [ext_resource type="PackedScene" uid="uid://bqxn8yvr3hwrm" path="res://Player.tscn" id="2_4h3mk"]
 [ext_resource type="Script" path="res://EnemySpawner.gd" id="3_bn4kd"]
 [ext_resource type="PackedScene" uid="uid://cqw8y5m3n4k1p" path="res://BilliardTable.tscn" id="4_table"]
+[ext_resource type="Script" path="res://StageManager.gd" id="5_stage"]
+[ext_resource type="Script" path="res://FlashEffect.gd" id="6_flash"]
+[ext_resource type="PackedScene" uid="uid://virtual_joystick" path="res://VirtualJoystick.tscn" id="7_joystick"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_w7k6p")
 
 [node name="Background" type="ColorRect" parent="."]
-offset_right = 1280.0
-offset_bottom = 720.0
+offset_right = 1080.0
+offset_bottom = 1920.0
 color = Color(0.15, 0.4, 0.15, 1)
 
 [node name="BilliardTable" parent="." instance=ExtResource("4_table")]
 
 [node name="Player" parent="." instance=ExtResource("2_4h3mk")]
-position = Vector2(640, 360)
+position = Vector2(540, 1400)
 
 [node name="EnemySpawner" type="Node2D" parent="."]
 script = ExtResource("3_bn4kd")
 
+[node name="StageManager" type="Node" parent="."]
+script = ExtResource("5_stage")
+
 [node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(640, 360)
-enabled = true
+position = Vector2(540, 960)
 
-[node name="UI" type="CanvasLayer" parent="."]
+[node name="UI" type="Node2D" parent="."]
 
-[node name="HealthLabel" type="Label" parent="UI"]
-offset_left = 20.0
-offset_top = 20.0
-offset_right = 200.0
-offset_bottom = 50.0
-theme_override_font_sizes/font_size = 20
-text = "Health: 100 / 100"
+[node name="FlashEffect" type="CanvasLayer" parent="."]
+layer = 10
+script = ExtResource("6_flash")
+
+[node name="ScoreLabel" type="Label" parent="UI"]
+rotation = 1.5708
+offset_left = 1000.0
+offset_top = 150.0
+offset_right = 1030.0
+offset_bottom = 530.0
+theme_override_colors/font_color = Color(1, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 22
+text = "Score: 0 / 30"
+visible = true
 
 [node name="LevelLabel" type="Label" parent="UI"]
-offset_left = 20.0
-offset_top = 50.0
-offset_right = 200.0
-offset_bottom = 80.0
-theme_override_font_sizes/font_size = 20
-text = "Level: 1"
+rotation = 1.5708
+offset_left = 960.0
+offset_top = 150.0
+offset_right = 990.0
+offset_bottom = 550.0
+theme_override_colors/font_color = Color(0.7, 1, 0.7, 1)
+theme_override_font_sizes/font_size = 18
+text = "Stage: 1 | Turns: 0 / 5"
+visible = true
 
-[node name="XPLabel" type="Label" parent="UI"]
-offset_left = 20.0
-offset_top = 80.0
-offset_right = 200.0
-offset_bottom = 110.0
-theme_override_font_sizes/font_size = 20
-text = "XP: 0 / 100"
+[node name="ScoreInfoLabel" type="Label" parent="UI"]
+rotation = 1.5708
+offset_left = 920.0
+offset_top = 150.0
+offset_right = 950.0
+offset_bottom = 550.0
+theme_override_colors/font_color = Color(0.8, 0.8, 1, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="GameOverLabel" type="Label" parent="UI"]
+z_index = 100
+offset_left = 190.0
+offset_top = 860.0
+offset_right = 890.0
+offset_bottom = 1060.0
+theme_override_colors/font_color = Color(1, 0.2, 0.2, 1)
+theme_override_font_sizes/font_size = 60
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+visible = false
+
+[node name="VirtualJoystick" parent="UI" instance=ExtResource("7_joystick")]

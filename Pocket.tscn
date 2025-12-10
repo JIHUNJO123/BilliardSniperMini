@@ -1,0 +1,37 @@
+[gd_scene load_steps=3 format=3 uid="uid://pocket123"]
+
+[ext_resource type="Script" path="res://Pocket.gd" id="1_pocket"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pocket"]
+radius = 60.0
+
+[node name="Pocket" type="Area2D"]
+collision_layer = 0
+collision_mask = 10
+monitoring = true
+monitorable = true
+script = ExtResource("1_pocket")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_pocket")
+
+[node name="OuterRing" type="ColorRect" parent="."]
+offset_left = -44.0
+offset_top = -44.0
+offset_right = 44.0
+offset_bottom = 44.0
+color = Color(0.15, 0.1, 0.05, 1)
+
+[node name="MiddleRing" type="ColorRect" parent="."]
+offset_left = -36.0
+offset_top = -36.0
+offset_right = 36.0
+offset_bottom = 36.0
+color = Color(0.1, 0.05, 0, 1)
+
+[node name="InnerHole" type="ColorRect" parent="."]
+offset_left = -28.0
+offset_top = -28.0
+offset_right = 28.0
+offset_bottom = 28.0
+color = Color(0, 0, 0, 1)

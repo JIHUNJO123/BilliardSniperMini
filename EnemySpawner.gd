@@ -1,8 +1,8 @@
 extends Node2D
 
 @export var enemy_scene: PackedScene
-@export var spawn_interval = 2.0
-@export var max_enemies = 10
+@export var spawn_interval = 4.0
+@export var max_enemies = 5
 
 var spawn_timer = 0.0
 var enemy_count = 0
@@ -28,7 +28,7 @@ func spawn_enemy():
 	
 	var enemy = enemy_scene.instantiate()
 	
-	# 화면 밖 랜덤 위치에 스폰
+	# 구멍 위치 피해서 랜덤 위치에 스폰
 	var spawn_pos = get_random_spawn_position()
 	enemy.global_position = spawn_pos
 	
@@ -36,16 +36,37 @@ func spawn_enemy():
 	enemy_count += 1
 
 func get_random_spawn_position() -> Vector2:
-	var viewport_size = get_viewport_rect().size
-	var player = get_tree().get_first_node_in_group("player")
+	# 구멍 위치 목록 (4개 모서리 + 좌우 중앙)
+	var pocket_positions = [
+		Vector2(40, 40),       # Top-left corner
+		Vector2(1040, 40),     # Top-right corner
+		Vector2(40, 1880),     # Bottom-left corner
+		Vector2(1040, 1880),   # Bottom-right corner
+		Vector2(40, 960),      # Left-middle
+		Vector2(1040, 960)     # Right-middle
+	]
+	var pocket_radius = 80.0  # 구멍 근처 피하기 반경
 	
-	if player == null:
-		return Vector2(randf_range(0, viewport_size.x), randf_range(0, viewport_size.y))
+	var max_attempts = 20  # 최대 시도 횟수
+	for attempt in range(max_attempts):
+		# 당구대 내부 랜덤 위치 (여유 공간 포함)
+		var spawn_pos = Vector2(
+			randf_range(150, 930),
+			randf_range(150, 1770)
+		)
+		
+		# 모든 구멍과의 거리 확인
+		var valid_position = true
+		for pocket_pos in pocket_positions:
+			if spawn_pos.distance_to(pocket_pos) < pocket_radius:
+				valid_position = false
+				break
+		
+		if valid_position:
+			return spawn_pos
 	
-	# 플레이어 주변 랜덤 위치
-	var angle = randf() * TAU
-	var distance = randf_range(400, 600)
-	return player.global_position + Vector2(cos(angle), sin(angle)) * distance
+	# 모든 시도 실패 시 기본 위치 반환
+	return Vector2(540, 960)
 
 func update_enemy_count():
 	enemy_count = get_tree().get_nodes_in_group("enemies").size()
